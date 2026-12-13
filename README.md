@@ -114,8 +114,7 @@ PennyPilot/
 ├── docker-compose.yml
 ├── render.yaml
 ├── netlify.toml
-├── .env.example
-└── THIRD_PARTY_NOTICES.md
+└── .env.example
 ```
 
 ---
@@ -214,5 +213,5 @@ Follow the beginner-friendly step-by-step guide in [docs/DEPLOYMENT.md](docs/DEP
 
 ## Attribution & License
 
-- Functional inspiration reference: [`priyanshukrr/moneymanager`](https://github.com/priyanshukrr/moneymanager). Because the reference repository did not publish an open-source license file, PennyPilot was independently implemented from scratch with no copied source code. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Functional inspiration reference: [`priyanshukrr/moneymanager`](https://github.com/priyanshukrr/moneymanager). Because the reference repository did not publish an open-source license file, PennyPilot was independently implemented from scratch with no copied source code.
 - Built by **CXcordex**.
