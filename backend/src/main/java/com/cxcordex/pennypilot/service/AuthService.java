@@ -8,6 +8,7 @@ import com.cxcordex.pennypilot.dto.response.AuthResponse;
 import com.cxcordex.pennypilot.entity.UserEntity;
 import com.cxcordex.pennypilot.exception.BadRequestException;
 import com.cxcordex.pennypilot.exception.DuplicateResourceException;
+import com.cxcordex.pennypilot.exception.EmailDeliveryException;
 import com.cxcordex.pennypilot.exception.UnauthorizedException;
 import com.cxcordex.pennypilot.mapper.EntityMapper;
 import com.cxcordex.pennypilot.repository.UserRepository;
@@ -15,6 +16,7 @@ import com.cxcordex.pennypilot.security.JwtTokenProvider;
 import com.cxcordex.pennypilot.security.RateLimiterService;
 import com.cxcordex.pennypilot.security.UserPrincipal;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +26,7 @@ import java.time.Instant;
 import java.util.Locale;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -67,7 +70,12 @@ public class AuthService {
         UserEntity saved = userRepository.save(user);
         categoryService.seedDefaultCategories(saved);
 
-        emailService.trySendVerificationEmail(saved.getEmail(), saved.getFullName(), verificationToken);
+        try {
+            emailService.trySendVerificationEmail(saved.getEmail(), saved.getFullName(), verificationToken);
+        } catch (EmailDeliveryException ex) {
+            log.warn("Account created for {} but verification email could not be sent: {}",
+                    saved.getEmail(), ex.getMessage());
+        }
 
         UserPrincipal principal = new UserPrincipal(saved);
         String jwt = jwtTokenProvider.generateToken(principal);
